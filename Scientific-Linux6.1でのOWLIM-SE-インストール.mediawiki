@@ -1,0 +1,339 @@
+==OSインストール==
+*Scientific Linux6.1 64bit http://www.scientificlinux.org/<br/>
+
+
+===インストール項目===
+Minimum，カスタマイズを選択．カスタマイズ内容は次の通り
+*「SL Addons」すべてチェックをはずす
+*「ベースシステム」ベースのみチェック
+*「開発」は「開発ツール」のみチェック
+
+===インストール後処理===
+<ol>
+<li>SElinuxの無効化</li>
+<pre>
+[root@rdfstore ~]# setenforce 0
+[root@rdfstore ~]# getenforce
+Permissive
+[root@rdfstore ~]# vi /etc/sysconfig/selinux
+
+SELINUX=enforcing を SELINUX=disabled に変更
+</pre>
+<li>Firewallの停止</li>
+<pre>
+[root@rdfstore ~]# /etc/init.d/iptables stop
+iptables: ファイアウォールルールを消去中:                  [  OK  ]
+iptables: チェインをポリシー ACCEPT へ設定中filter         [  OK  ]
+iptables: モジュールを取り外し中:                          [  OK  ]
+[root@rdfstore ~]# chkconfig iptables off
+</pre>
+停止の確認
+<pre>
+[root@rdfstore ~]# chkconfig 
+iptables            0:off     1:off     2:off     3:off     4:off     5:off     6:off
+</pre>
+<li>yumの更新</li>
+<pre>[root@rdfstore ~]# yum -y update</pre>
+日本語変換系ツールのインストール
+<pre>[root@rdfstore ~]# yum -y install nkf</pre>
+再起動
+<pre>[root@rdfstore ~]# reboot</pre>
+</li>
+</ol>
+
+==JDKのインストール==
+*ダウンロード先: http://www.oracle.com/technetwork/java/javase/downloads/jdk-6u26-download-400750.html
+
+
+===ダウンロードとインストール===
+<ol>
+<li>展開先へ移動</li>
+<pre>[root@rdfstore ~]# cd /usr/src</pre>
+<li>JDKのダウンロード</li>
+<pre>[root@rdfstore ~]# wget http://download.oracle.com/otn-pub/java/jdk/6u26-b03/jdk-6u26-linux-x64-rpm.bin</pre>
+<li>名前の変更</li>
+<pre>[root@rdfstore src]# mv jdk-6u26-linux-x64-rpm.bin\?e\=1312453190\&h\=505795038d79fe5c58ca331ccef0a5ba jdk-6u26-linux-x64-rpm.bin</pre>
+<li>実行権限付与</li>
+<pre>[root@rdfstore src]# chmod +x jdk-6u26-linux-x64-rpm.bin</pre>
+<li>インストール</li>
+<pre>[root@rdfstore src]# ./jdk-6u26-linux-x64-rpm.bin
+Unpacking...
+Checksumming...
+</pre>
+</ol>
+===環境変数の設定===
+<ol>
+<li>環境変数追加</li>
+<pre>[root@rdfstore ~]# vi /etc/profile</pre>
+最後の行に下記を追加する
+<pre>export JAVA_HOME=/usr/java/default
+export PATH=$PATH:$JAVA_HOME/bin
+export CLASSPATH=.:$JAVA_HOME/jre/lib:$JAVA_HOME/lib:$JAVA_HOME/lib/tools.jar
+</pre>
+<li>設定反映</li>
+<pre>[root@rdfstore ~]# source /etc/profile</pre>
+<li>Javaバージョン確認</li>
+<pre>[root@rdfstore ~]# java -version
+java version "1.6.0_26"
+Java(TM) SE Runtime Environment (build 1.6.0_26-b03)
+Java HotSpot(TM) 64-Bit Server VM (build 20.1-b02, mixed mode)
+</pre>
+</ol>
+
+
+==Apache Tomcat6のインストール==
+*ダウンロード http://ftp.kddilabs.jp/infosystems/apache/tomcat/tomcat-6/v6.0.32/bin/apache-tomcat-6.0.32.tar.gz
+
+
+===ダウンロードと展開===
+*インストール先は '''/usr/local/tomcat''' とする
+<pre>
+[root@rdfstore src]# cd /usr/src
+[root@rdfstore src]# wget http://ftp.kddilabs.jp/infosystems/apache/tomcat/tomcat-6/v6.0.32/bin/apache-tomcat-6.0.32.tar.gz
+[root@rdfstore src]# tar zxvf apache-tomcat-6.0.32.tar.gz 
+[root@rdfstore src]# mv apache-tomcat-6.0.32 /usr/local/tomcat
+</pre>
+
+===Tomcatユーザ作成とディレクトリ権限の変更===
+*Tomcat用ユーザの追加とディレクトリ権限の変更
+<pre>
+[root@rdfstore src]# useradd tomcat -d /usr/local/tomcat
+[root@rdfstore src]# chown -R tomcat:tomcat /usr/local/tomcat
+</pre>
+
+===Tomcatの設定===
+<pre>
+[root@rdfstore src]# vi /etc/profile.d/tomcat.sh
+</pre>
+記述内容は以下の通り
+<pre>
+export JAVA_HOME=/usr/java/default
+export PATH=$PATH:$JAVA_HOME/bin
+export CLASSPATH=.:$JAVA_HOME/jre/lib:$JAVA_HOME/lib:$JAVA_HOME/lib/tools.jar
+export TOMCAT_HOME=/usr/local/tomcat
+export CATALINA_HOME=/usr/local/tomcat
+export CLASSPATH=$CLASSPATH:$CATALINA_HOME/common/lib
+</pre>
+設定反映
+<pre>[root@rdfstore src]# source /etc/profile</pre>
+
+===起動スクリプト===
+<ol>
+<li>スクリプトの作成</li>
+<pre>[root@centos ~]# vi /etc/rc.d/init.d/tomcat</pre>
+<li>スクリプト記述内容</li>
+<pre>
+#!/bin/bash
+#
+# Startup script for the tomcat
+#
+# chkconfig: 345 80 15
+# description: Tomcat is a Servlet+JSP Engine.
+
+# Source function library.
+. /etc/rc.d/init.d/functions
+source /etc/profile.d/tomcat.sh
+
+start(){
+    if [ -z $(/sbin/pidof java) ]; then
+        echo "Starting tomcat"
+        /usr/local/tomcat/bin/startup.sh
+        touch /var/lock/subsys/tomcat
+    else
+        echo "tomcat allready running"
+    fi
+}
+
+stop(){
+    if [ ! -z $(/sbin/pidof java) ]; then
+        echo "Shutting down tomcat"
+        /usr/local/tomcat/bin/shutdown.sh
+        until [ -z $(/sbin/pidof java) ]; do :; done
+        rm -f /var/lock/subsys/tomcat
+    else
+        echo "tomcat not running"
+    fi
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart)
+        stop
+        start
+        ;;
+
+    status)
+        /usr/local/tomcat/bin/catalina.sh version
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status}"
+esac
+
+exit 0
+</pre>
+<li>実行権限の付与</li>
+<pre>[root@rdfstore src]# chmod +x /etc/init.d/tomcat</pre>
+<li>起動</li>
+<pre>
+[root@rdfstore src]# /etc/rc.d/init.d/tomcat start
+Starting tomcat
+Using CATALINA_BASE:   /usr/local/tomcat
+Using CATALINA_HOME:   /usr/local/tomcat
+Using CATALINA_TMPDIR: /usr/local/tomcat/temp
+Using JRE_HOME:        /usr/java/jdk1.6.0_26
+Using CLASSPATH:       /usr/local/tomcat/bin/bootstrap.jar
+</pre>
+<li>自動起動設定</li>
+<pre>
+[root@rdfstore src]# chkconfig --add tomcat
+[root@rdfstore src]# chkconfig tomcat on
+[root@rdfstore src]# chkconfig --list tomcat
+tomcat              0:off     1:off     2:on     3:on     4:on     5:on     6:off
+</pre>
+<li>動作確認</li>
+ブラウザで下記にアクセスし，Tomcat/Jspの画面が表示されることを確認する<br/>
+http://サーバー名:8080/examples/jsp/
+</ol>
+
+
+==Sesameのインストール==
+*Sesameダウンロード先: http://www.openrdf.org/
+
+
+===ダウンロードと展開===
+<ol>
+<li>展開と移動</li>
+<pre>
+[root@rdfstore src]# tar zxvf openrdf-sesame-2.4.2-sdk.tar.gz 
+[root@rdfstore src]# mv openrdf-sesame-2.4.2 /usr/local/
+</pre>
+<li>シンボリック作成</li>
+<pre>[root@rdfstore src]# ln -s /usr/local/openrdf-sesame-2.4.2/ /usr/local/sesame</pre>
+<li>warファイルをtomcat配下にコピー</li>
+<pre>[root@rdfstore src]# cp /usr/local/sesame/war/openrdf-*.war /usr/local/tomcat/webapps/</pre>
+<li>logbackライブラリの配置</li>
+<pre>[root@rdfstore ~]# cp /usr/local/tomcat/webapps/openrdf-sesame/WEB-INF/lib/logback-* 
+/usr/local/tomcat/webapps/openrdf-workbench/WEB-INF/lib/</pre>
+</ol>
+
+===Sesameの動作テスト===
+<ol>
+<li>ディレクトリの移動</li>
+<pre>[root@rdfstore src]# cd /usr/local/sesame/bin/</pre>
+<li>コンソールの起動</li>
+<pre>[root@rdfstore bin]# ./console.sh 
+10:45:24.544 [main] DEBUG info.aduna.platform.PlatformFactory - os.name = linux
+10:45:24.553 [main] DEBUG info.aduna.platform.PlatformFactory - Detected Posix platform
+Connected to default data directory
+
+Commands end with '.' at the end of a line
+Type 'help.' for help
+>
+</pre>
+<li>ヘルプコマンド</li>
+<pre>> help.
+
+For more information on a specific command, try 'help <command>.'
+List of all commands:
+help        Displays this help message
+info        Shows info about the console
+connect     Connects to a (local or remote) set of repositories
+disconnect  Disconnects from the current set of repositories
+create      Creates a new repository
+....
+</pre>
+<li>接続テスト</li>
+<pre>> connect http://localhost:8080/openrdf-sesame.
+Disconnecting from default data directory
+Connected to http://localhost:8080/openrdf-sesame
+</pre>
+<li>リポジトリ作成のテスト</li>
+<pre>> create native.
+Please specify values for the following variables:
+Repository ID [native]: myrepo
+Repository title [Native store]:  my repository
+Triple indexes [spoc,posc]:
+Repository created
+</pre>
+<li>リポジトリ一覧表示</li>
+<pre>
+> show repositories.
++----------
+|SYSTEM
+|myrepo ("my repository")
++----------
+</pre>
+<li>テストリポジトリの削除</li>
+<pre>> drop myrepo.
+WARNING: you are about to drop repository 'myrepo'.
+Proceed? (yes|no) [yes]: yes
+Dropped repository 'myrepo'
+</pre>
+<li>終了</li>
+<pre>
+>quit.
+</pre>
+</ol>
+
+
+==OWLIM-SEインストール==
+*OWLIMプログラムダウンロードは開発元に申請・審査
+
+===プログラムデータの展開===
+<ol>
+<li>テンプレートディレクトリの作成</li>
+<pre>[root@rdfstore src]# unzip owlim-se-4.1.3782.zip</pre>
+<li>OWLIM-SEのリポジトリをSesameコンソールテンプレートディレクトリにコピー</li>
+<pre>[root@rdfstore src]# cp owlim-se-4*/templates/owlim-se.ttl $HOME/.aduna/openrdf-sesame-console/templates/</pre>
+<li>OWLIM-SEのjarファイルをSesameコンソールライブラリディレクトリにコピー</li>
+<pre>[root@rdfstore src]# cp owlim-se-4.1.3782/lib/owlim-se-*.jar openrdf-sesame-2.* /usr/local/sesame/lib/</pre>
+<li>OWLIM-SEのjarファイルをSesameサーバディレクトリにコピー</li>
+<pre>[root@rdfstore src]# cp owlim-se-4.1.3782/lib/owlim-se-*.jar /usr/local/tomcat/webapps/openrdf-sesame/WEB-INF/lib/ 
+</pre>
+<li>サードパーティ製のjarファイルやライセンスデータをコピー</li>
+<pre>
+[root@rdfstore src]# cp owlim-se-4.1.3782/ext/log4j-1.2.6.jar /usr/local/tomcat/webapps/openrdf-sesame/WEB-INF/lib/
+[root@rdfstore src]# cp owlim-se-4.1.3782/ext/lucene-core-3.0.0.jar /usr/local/tomcat/webapps/openrdf-sesame/WEB-INF/lib/
+[root@rdfstore src]# cp owlim-se-4.1.3782/ext/jsi-1.0b6.jar /usr/local/tomcat/webapps/openrdf-sesame/WEB-INF/lib/
+[root@rdfstore src]# cp owlim-se-4.1.3782/ext/onto-crypto-0.1.jar /usr/local/tomcat/webapps/openrdf-sesame/WEB-INF/lib/
+[root@rdfstore src]# cp owlim-se-4.1.3782/ext/sil-0.44.2b.jar /usr/local/tomcat/webapps/openrdf-sesame/WEB-INF/lib/
+[root@rdfstore src]# cp owlim-se-4.1.3782/ext/trove4j-2.0.2.jar /usr/local/tomcat/webapps/openrdf-sesame/WEB-INF/lib/
+</pre>
+<li>Tomcatの再起動</li>
+<pre>[root@rdfstore src]# service tomcat restart</pre>
+</ol>
+
+===動作確認===
+<ol>
+<li>コンソールでの確認</li>
+<pre>
+[root@rdfstore src]# /usr/local/sesame/bin/console.sh
+> connect http://localhost:8080/openrdf-sesame .
+
+Disconnecting from default data directory
+Connected to http://localhost:8080/openrdf-sesame
+</pre>
+<li>owlim-seリポジトリの作成</li>
+<pre>
+> create owlim-se.
+
+
+色々聞かれるのでとりあえずすべてEnterキー
+Repository created
+</pre>
+<li>ブラウザでアクセス</li>
+*http://ホスト名:8080/openrdf-workbench
+Sesameの画面が表示されればOK
+</ol>
+
+==参考==
+*Tomcatインストール: http://centossrv.com/tomcat6.shtml
+*Sesame: http://www.openrdf.org/
+*Sesameのインストール :http://mhrz.asablo.jp/blog/2010/07/21/5230225
+*OWLIM開発元: http://www.ontotext.com/owlim 
+*OWLIMインストール: http://owlim.ontotext.com/display/OWLIMv41/Home
