@@ -1,0 +1,170 @@
+=== 科と属の関係を調べる ===
+
+==== SPECIESで、種ー属、種ー科の関係から科の下の属の一覧をえる。 ====
+アゲハチョウ科 (Papilionidae)に属する種の属の一覧を探す。
+
+8件（属）
+
+
+<pre>
+http://lod.ac/species/Graphium	 アオスジアゲハ属 @ja
+http://lod.ac/species/Luehdorfia	 ギフチョウ属 @ja
+http://lod.ac/species/Pachliopta	 ベニモンアゲハ属 @ja
+http://lod.ac/species/Papilio	 アゲハチョウ属 @ja
+http://lod.ac/species/Parnassius	 ウスバアゲハ属 @ja
+http://lod.ac/species/Sericinus	 ホソオアゲハ属 @ja
+http://lod.ac/species/Troides	 キシタアゲハ属 @ja
+http://lod.ac/species/Atrophaneura	 ジャコウアゲハ属 @ja
+</pre>
+
+
+http://lod.ac/species/sparql?query=SELECT+DISTINCT+%3Fg+%3Flabel%0D%0Awhere+%7B%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23inFamily%3E+%3Chttp%3A%2F%2Flod.ac%2Fspecies%2FPapilionidae%3E+.%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23inGenus%3E+%3Fg+.%0D%0A%3Fg+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23label%3E+%3Flabel+.+%0D%0A++FILTER+%28lang%28%3Flabel%29+%3D+%22ja%22%29%0D%0A%7D%0D%0ALIMIT+10000&Execute=%E9%80%81%E4%BF%A1&format=html
+
+
+
+
+<pre>
+SELECT DISTINCT ?g ?label
+where {
+?s <http://lod.ac/ns/species#inFamily> <http://lod.ac/species/Papilionidae> .
+?s <http://lod.ac/ns/species#inGenus> ?g .
+?g <http://www.w3.org/2000/01/rdf-schema#label> ?label . 
+  FILTER (lang(?label) = "ja")
+}
+LIMIT 10000
+</pre>
+
+==== BDLSで、種ー属、種ー科の関係から科の下の属の一覧をえる。 ====
+
+[[アゲハチョウ科 (Papilionidae)に属する種の属の一覧]]を探す。
+
+75件（属）
+
+http://lod.ac/bdls/sparql?query=SELECT+DISTINCT+%3Fg%0D%0Awhere+%7B%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23inFamily%3E+%3Chttp%3A%2F%2Flod.ac%2Fbdls%2Fspecies%2FPapilionidae%3E+.%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23inGenus%3E+%3Fg+.%0D%0A%3Fg+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23label%3E+%3Flabel+.%0D%0AFILTER+%28%21%28lang%28%3Flabel%29+%3D+%22ja%22%29%29%0D%0A%7D%0D%0ALIMIT+10000%0D%0A%0D%0A&Execute=%E9%80%81%E4%BF%A1&format=html
+
+<pre>
+SELECT DISTINCT ?gwhere {?s <http://lod.ac/ns/species#inFamily> <http://lod.ac/bdls/species/Papilionidae> .?s <http://lod.ac/ns/species#inGenus> ?g .?g <http://www.w3.org/2000/01/rdf-schema#label> ?label .FILTER (!(lang(?label) = "ja"))}LIMIT 10000</pre>
+
+75件だけど、素人目にも結構、変なものがはいっているような。
+
+[[アゲハチョウ科 (Papilionidae)に属する種の属の一覧]]
+
+で、それを覗くと51件。
+[[アゲハチョウ科 (Papilionidae)に属する種の属の一覧（削除済）]]
+
+=== 他のリポジトリPapilionidae科ではどうなっているのか？ ===
+
+==== BOLD Systemsでは ====
+
+31属
+
+http://www.boldsystems.org/views/taxbrowser.php?taxon=Papilionidae
+
+Family: Papilionidae<br>
+　　　　Genus: Archon<br>
+　Subfamily Baroniinae<br>
+　　　　Genus: Baronia<br>
+　Subfamily Papilioninae<br>
+　　　　Genus: Atrophaneura<br>
+　　　　Genus: Battus<br>
+　　　　Genus: Byasa <br>
+　　　　Genus: Cressida <br>
+　　　　Genus: Euryades <br>
+　　　　Genus: Eurytides <br>
+　　　　Genus: Graphium <br>
+　　　　Genus: Heraclides <br>
+　　　　Genus: Iphiclides <br>
+　　　　Genus: Mimoides <br>
+　　　　Genus: Ornithoptera <br>
+　　　　Genus: Pachliopta <br>
+　　　　Genus: Papilio<br>
+　　　　Genus: Parides <br>
+　　　　Genus: Pathysa <br>
+　　　　Genus: Pharmacophagus <br>
+　　　　Genus: Protesilaus <br>
+　　　　Genus: Protographium <br>
+　　　　Genus: Pterourus <br>
+　　　　Genus: Teinopalpus <br>
+　　　　Genus: Trogonoptera <br>
+　　　　Genus: Troides <br>
+　Subfamily Parnassiinae<br>
+　　　　Genus: Allancastria <br>
+　　　　Genus: Bhutanitis <br>
+　　　　Genus: Hypermnestra <br>
+　　　　Genus: Luehdorfia <br>
+　　　　Genus: Parnassius <br>
+　　　　Genus: Sericinus <br>
+　　　　Genus: Zerynthia <br>
+
+==== ITISだと ====
+Family: Papilionidae Latreille, 1802<br>
+の下に亜科、族、亜族と続く<br>
+　Subfamily: Papilioninae Latreille, 1802 -- Swallowtails<br>
+　　Tribe	 Graphiini 	 <br>
+　　Tribe	 Leptocircini W. F. Kirby, 1896	 <br>
+　　　　Genus	 Eurytides Hübner, 1821<br>
+　　Tribe	 Papilionini Latreille, 1802	 <br>
+　　　　Genus	 Papilio Linnaeus, 1758 -- swallowtails<br>
+　　Tribe	 Troidini Talbot, 1939	 <br>
+　　　Subtribe	 Battina Munroe and P. Ehrlich, 1960<br>
+　　　　Genus	 Battus Scopoli, 1777<br>
+　　　Subtribe	 Troidina Talbot, 1939<br>
+　　　　Genus	 Parides Hübner, 1819<br>
+　Subfamily	 Parnassiinae Duponchel, 1835 -- Parnassians<br>
+　　Tribe	 Parnassiini Duponchel, 1835<br>
+　　　　Genus	 Parnassius Latreille, 1804
+
+==== NCBIだと ====
+
+30属
+
+Family: Papilionidae <br>
+　Subfamily Baroniinae <br>
+　　　　Genus	 Baronia<br>
+　Subfamily Papilioninae <br>
+　　Tribe	 Leptocircini <br>
+　　　　Genus	 Eurytides <br>
+　　　　Genus	 Graphium <br>
+　　　　Genus	 Iphiclides <br>
+　　　　Genus	 Lamproptera <br>
+　　　　Genus	 Mimoides <br>
+　　　　Genus	 Protesilaus <br>
+　　　　Genus	 Protographium <br>
+　　　　Genus	 Teinopalpus <br>
+　　Tribe	 Papilionini <br>
+　　　　Genus	 Meandrusa <br>
+　　　　Genus	 Papilio <br>
+　　Tribe	 Troidini <br>
+　　　　Genus	 Battus  <br>
+　　　　Genus	 Cressida  <br>
+　　　　Genus	 Euryades  <br>
+　　　?	 Pachliopta group  <br>
+　　　　Genus	 Losaria <br>
+　　　　Genus	 Pachliopta <br>
+　　　?	 Parides group  <br>
+　　　　Genus	 Atrophaneura <br>
+　　　　Genus	 Parides <br>
+　　　　Genus	 Pharmacophagus  <br>
+　　　?	 Troides group  <br>
+　　　　Genus	 Ornithoptera <br>
+　　　　Genus	 Trogonoptera <br>
+　　　　Genus	 Troides <br>
+　Subfamily Parnassiinae <br>
+　　Tribe	 Parnassini <br>
+　　　　Genus	 Archon <br>
+　　　　Genus	 Hypermnestra <br>
+　　　　Genus	 Parnassius  <br>
+　　Tribe	 Zerynthini<br>
+　　　　Genus	 Allancastria  <br>
+　　　　Genus	 Bhutanitis  <br>
+　　　　Genus	 Luehdorfia  <br>
+　　　　Genus	 Sericinus  <br>
+　　　　Genus	 Zerynthia  <br>
+
+
+==== まとめ ====
+
+おお、まったくわかりませんね。
+
+３つの階層を重ねてみました。[http://lod.ac/w/images/d/d5/Ageha-class-1.PNG]
+重ねてみると、実はそんなにばらばらではないですね。
