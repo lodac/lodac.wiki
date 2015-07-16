@@ -1,0 +1,154 @@
+http://lod.ac/bdls/species/Agehana<br>
+http://lod.ac/bdls/species/Allancastria<br>
+http://lod.ac/bdls/species/Ancyluris<br>
+http://lod.ac/bdls/species/Anisogomphus<br>
+http://lod.ac/bdls/species/Archon<br>
+http://lod.ac/bdls/species/Aterophaneura 　 Atrophaneuraのタイポ？<br>
+http://lod.ac/bdls/species/Atrophaneura<br>
+http://lod.ac/bdls/species/Atrophoneura 　Atrophaneuraのタイポ？<br>
+http://lod.ac/bdls/species/Baronia<br>
+http://lod.ac/bdls/species/Battus<br>
+http://lod.ac/bdls/species/Bhutanitis<br>
+http://lod.ac/bdls/species/Byana<br>
+http://lod.ac/bdls/species/Byasa<br>
+http://lod.ac/bdls/species/Byasa_alcinous_alcinous   誤り。自分をinGenusで指している<br>
+http://lod.ac/bdls/species/Callophrys<br>
+http://lod.ac/bdls/species/Callophrys_ferrea 　  誤り。自分をinGenusで指している<br>
+http://lod.ac/bdls/species/Chilasa<br>
+http://lod.ac/bdls/species/Cressida<br>
+http://lod.ac/bdls/species/Dabasa<br>
+http://lod.ac/bdls/species/Druryeia<br>
+http://lod.ac/bdls/species/Eurema<br>
+http://lod.ac/bdls/species/Euryades<br>
+http://lod.ac/bdls/species/Eurytides<br>
+http://lod.ac/bdls/species/Graphium<br>
+http://lod.ac/bdls/species/Graphiumsarpedon<br>
+http://lod.ac/bdls/species/Hypermnestra<br>
+http://lod.ac/bdls/species/Iphiclides<br>
+http://lod.ac/bdls/species/Iterus<br>
+http://lod.ac/bdls/species/Lamproptera<br>
+http://lod.ac/bdls/species/Lamprortera 　タイポ？　Lamprotera<br>
+http://lod.ac/bdls/species/Leuhdorfia<br>
+http://lod.ac/bdls/species/Losaria<br>
+http://lod.ac/bdls/species/Luehborfia  タイポ？　Luehdorfia<br>
+http://lod.ac/bdls/species/Luehdorfia<br>
+http://lod.ac/bdls/species/Luehdorfia_japonica  誤り。自分を指した？<br>
+http://lod.ac/bdls/species/Luehdorifia 　タイポ？　Luehdorfia<br>
+http://lod.ac/bdls/species/Luenhdorfia  タイポ？　Luehdorfia<br>
+http://lod.ac/bdls/species/Meandrusa<br>
+http://lod.ac/bdls/species/Ornithoptera<br>
+http://lod.ac/bdls/species/Pachiliopta 　タイポ？　Pachlioptaのはず？<br>
+http://lod.ac/bdls/species/Pachilopta 　タイポ？　Pachliopta？<br>
+http://lod.ac/bdls/species/Pachliopta<br>
+http://lod.ac/bdls/species/Papihlio 　タイポ？　Papilio？<br>
+http://lod.ac/bdls/species/Papilio<br>
+http://lod.ac/bdls/species/Papilio_bianor 　種。データ間違い<br>
+http://lod.ac/bdls/species/Papilio_bianor_dehaanii 　種。データ間違い<br>
+http://lod.ac/bdls/species/Papilio_maackii 　種。データ間違い<br>
+http://lod.ac/bdls/species/Papilio_machaon 　種。データ間違い<br>
+http://lod.ac/bdls/species/Papilio_machaon_hippocrares 　種。データ間違い<br>
+http://lod.ac/bdls/species/Papilio_macilentus 　種。データ間違い<br>
+http://lod.ac/bdls/species/Papilio_protenor_demetrius 　種。データ間違い<br>
+http://lod.ac/bdls/species/Papilio_xuthus 　種。データ間違い<br>
+http://lod.ac/bdls/species/Papiliocastor<br>
+http://lod.ac/bdls/species/Papillio 　タイポ？　Papilio？<br>
+http://lod.ac/bdls/species/Papillo 　タイポ？　Papilio？<br>
+http://lod.ac/bdls/species/Paranticopsis<br>
+http://lod.ac/bdls/species/Paraza<br>
+http://lod.ac/bdls/species/Parides<br>
+http://lod.ac/bdls/species/Parnassius<br>
+http://lod.ac/bdls/species/Parnassius_glacialis 　データ間違い？<br>
+http://lod.ac/bdls/species/Pathysa<br>
+http://lod.ac/bdls/species/Pazala<br>
+http://lod.ac/bdls/species/Pazara<br>
+http://lod.ac/bdls/species/Pharmacophaqus<br>
+http://lod.ac/bdls/species/Princeps<br>
+http://lod.ac/bdls/species/Protographium<br>
+http://lod.ac/bdls/species/Sericinus<br>
+http://lod.ac/bdls/species/Shirozua<br>
+http://lod.ac/bdls/species/Strymonidia<br>
+http://lod.ac/bdls/species/Teinopalpus<br>
+http://lod.ac/bdls/species/Trogonoptera<br>
+http://lod.ac/bdls/species/Troides<br>
+http://lod.ac/bdls/species/Zerunthia  タイポ？ Zerythia<br>
+http://lod.ac/bdls/species/Zerynthia<br>
+http://lod.ac/bdls/species/papilio<br>
+
+<pre>
+Agehana
+Allancastria
+Ancyluris
+Anisogomphus
+Archon
+Aterophaneura
+Atrophaneura
+Atrophoneura
+Baronia
+Battus
+Bhutanitis
+Byana
+Byasa
+Byasa_alcinous_alcinous
+Callophrys
+Callophrys_ferrea
+Chilasa
+Cressida
+Dabasa
+Druryeia
+Eurema
+Euryades
+Eurytides
+Graphium
+Graphiumsarpedon
+Hypermnestra
+Iphiclides
+Iterus
+Lamproptera
+Lamprortera
+Leuhdorfia
+Losaria
+Luehborfia
+Luehdorfia
+Luehdorfia_japonica
+Luehdorifia
+Luenhdorfia
+Meandrusa
+Ornithoptera
+Pachiliopta
+Pachilopta
+Pachliopta
+Papihlio
+Papilio
+Papilio_bianor
+Papilio_bianor_dehaanii
+Papilio_maackii
+Papilio_machaon
+Papilio_machaon_hippocrares
+Papilio_macilentus
+Papilio_protenor_demetrius
+Papilio_xuthus
+Papiliocastor
+Papillio
+Papillo
+Paranticopsis
+Paraza
+Parides
+Parnassius
+Parnassius_glacialis
+Pathysa
+Pazala
+Pazara
+Pharmacophaqus
+Princeps
+Protographium
+Sericinus
+Shirozua
+Strymonidia
+Teinopalpus
+Trogonoptera
+Troides
+Zerunthia
+Zerynthia
+papilio
+
+</pre>
