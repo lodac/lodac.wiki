@@ -1,0 +1,12 @@
+===Catalogue of Life===
+* Webサイト：[http://www.catalogueoflife.org/ http://www.catalogueoflife.org/]
+* ダウンロード：[http://www.catalogueoflife.org/services/ http://www.catalogueoflife.org/services/]（BioHackathonでLOD化？）
+
+===Encyclopedia of Life===
+* Webサイト：[http://www.eol.org/ http://www.eol.org/]
+
+===BioLOD===
+* Webサイト：[http://biolod.org/ http://biolod.org/]
+
+===GeoSpecies===
+* Webサイト: [http://geospecies.org/ http://geospecies.org/]
