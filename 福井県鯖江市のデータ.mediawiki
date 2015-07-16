@@ -1,0 +1,14 @@
+福井県鯖江市のデータセットをRDFにしてみるテスト
+
+* [http://lod.ac/sabae/sparql Sabae SPARQL Endpoint]
+
+LinkDataに載っている鯖江市のデータを全部いれてみた．
+
+== OLD: 市内公園等のトイレ情報 ==
+* ライセンス: CC-BY
+* [http://www.city.sabae.fukui.jp/pageview.html?id=11592 元データ]
+* [https://www.evernote.com/shard/s1/sh/e407a530-2782-4920-92a5-2e82a7b20d1d/632c435846e08b7a1107da347536e80b RDFモデル]
+* [http://kasabi.com/dataset/toilet-information-sabae-city-fukui-prefecture-japan Kasabi]
+* [http://kasabi.com/dataset/toilet-information-sabae-city-fukui-prefecture-japan/apis/sparql SPARQL Endpoint]
+
+まず最初にKasabiのアカウントを取得して，その後Kasabiのデータセット画面で"Get Access"をクリックして，api keyを取得してください．
