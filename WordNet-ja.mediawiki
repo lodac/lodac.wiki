@@ -1,0 +1,16 @@
+== About ==
+
+RDF representation of WordNet in Japanese
+
+== Download ==
+
+* [http://lod.ac/dumps/wordnet/20121228/WNjpn.zip Download (Main Part, 28MB .zip)]
+
+* [http://lod.ac/dumps/wordnet/20121228/wnj2dbpResource.zip DowonLoad (Link to DBpedia Japanese) ]
+
+== References ==
+
+* [http://datahub.io/dataset/wordnet-ja WorNet-Ja @ the Data Hub] 
+* [http://nlpwww.nict.go.jp/wn-ja/index.en.html Japanese WordNet] by NICT
+* [http://wordnet.princeton.edu/ Princeton WordNet]
+* [http://ja.dbpedia.org/ DBpedia in Japanese]
