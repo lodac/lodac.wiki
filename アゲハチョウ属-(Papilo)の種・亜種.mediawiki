@@ -1,0 +1,80 @@
+====  LODAC SPECIESにおけるアゲハチョウ属 (Papilo)の種・亜種の学名一覧　====
+32件
+
+
+http://lod.ac/species/sparql?query=SELECT+*%0AWHERE+%7B%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23hasSuperTaxon%3E+%3Chttp%3A%2F%2Flod.ac%2Fspecies%2FPapilio%3E+.%0A%3Fs+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23label%3E+%3Flabel+.%0A++FILTER+(!(lang(%3Flabel)+%3D+%22ja%22))%0A%7D%0ALIMIT+10000&format=html
+
+<pre>
+SELECT *
+WHERE {
+?s <http://lod.ac/ns/species#hasSuperTaxon> <http://lod.ac/species/Papilio> .
+?s <http://www.w3.org/2000/01/rdf-schema#label> ?label .
+  FILTER (!(lang(?label) = "ja"))
+}
+LIMIT 10000
+
+</pre>
+
+====  LODAC BDLSにおけるアゲハチョウ属 (Papilo)の種・亜種の一覧　====
+424件
+
+http://lod.ac/bdls/sparql?query=SELECT+*+%0D%0Awhere+%7B%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23inGenus%3E+%3Chttp%3A%2F%2Flod.ac%2Fbdls%2Fspecies%2FPapilio%3E+.%0D%0A%0D%0A%0D%0A%7D%0D%0ALIMIT+10000%0D%0A%0D%0A&Execute=%E9%80%81%E4%BF%A1&format=html
+h
+<pre>
+SELECT * 
+where {
+?s <http://lod.ac/ns/species#inGenus> <http://lod.ac/bdls/species/Papilio> .
+}=== アゲハチョウ属 (Papilo)の種・亜種 ===
+LIMIT 10000
+</pre>
+
+====  LODAC SPECIESにおけるアゲハチョウ属 (Papilo)の種・亜種の和名一覧　====
+（和名がなければ表示されない）32件
+
+http://lod.ac/species/sparql?query=SELECT+*%0D%0AWHERE+%7B%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23inGenus%3E+%3Chttp%3A%2F%2Flod.ac%2Fspecies%2FPapilio%3E+.%0D%0A%3Fs+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23label%3E+%3Flabel+.%0D%0A++FILTER+%28lang%28%3Flabel%29+%3D+%22ja%22%29%0D%0A%7D%0D%0ALIMIT+10000&Execute=%E9%80%81%E4%BF%A1&format=html
+
+<pre>
+SELECT *
+WHERE {
+?s <http://lod.ac/ns/species#inGenus> <http://lod.ac/species/Papilio> .
+?s <http://www.w3.org/2000/01/rdf-schema#label> ?label .
+  FILTER (lang(?label) = "ja")
+}
+LIMIT 10000
+
+</pre>
+
+====  LODAC BDLSにおけるアゲハチョウ属 (Papilo)の種・亜種の一般名一覧　====
+（一般名がなければ表示されない）
+（複数の一般名を持った場合、それぞれを1件と数える）
+226件
+
+http://lod.ac/bdls/sparql?query=SELECT+%3Fs+%3Fcn%0D%0Awhere+%7B%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23inGenus%3E+%3Chttp%3A%2F%2Flod.ac%2Fbdls%2Fspecies%2FPapilio%3E+.%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23commonName%3E+%3Fcn+.%0D%0A%0D%0A%0D%0A%7D%0D%0ALIMIT+10000%0D%0A%0D%0A&Execute=%E9%80%81%E4%BF%A1&format=html
+
+<pre>
+SELECT ?s ?cn
+where {
+?s <http://lod.ac/ns/species#inGenus> <http://lod.ac/bdls/species/Papilio> .
+?s <http://lod.ac/ns/species#commonName> ?cn .
+}
+LIMIT 10000
+
+</pre>
+
+====  LODAC BDLSにおけるアゲハチョウ属 (Papilo)の種・亜種で一般名をもつ種一覧　====
+（一般名がなければ表示されない）
+220件
+
+つまり204種は一般名がついていない。
+
+http://lod.ac/bdls/sparql?query=SELECT+DISTINCT+%3Fs+%0D%0Awhere+%7B%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23inGenus%3E+%3Chttp%3A%2F%2Flod.ac%2Fbdls%2Fspecies%2FPapilio%3E+.%0D%0A%3Fs+%3Chttp%3A%2F%2Flod.ac%2Fns%2Fspecies%23commonName%3E+%3Fcn+.%0D%0A%0D%0A%7D%0D%0ALIMIT+10000%0D%0A%0D%0A&Execute=%E9%80%81%E4%BF%A1&format=html
+<pre>
+SELECT DISTINCT ?s 
+where {
+?s <http://lod.ac/ns/species#inGenus> <http://lod.ac/bdls/species/Papilio> .
+?s <http://lod.ac/ns/species#commonName> ?cn .
+
+}
+LIMIT 10000
+
+</pre>
