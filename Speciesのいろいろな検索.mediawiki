@@ -1,0 +1,16 @@
+==
+
+<pre>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX species: <http://lod.ac/ns/species#>
+
+PREFIX lodac: <http://lod.ac/ns/lodac#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?ss
+WHERE {
+  ?s rdfs:label "ハイイロチュウヒ"@ja .
+  ?ss  species:hasCommonName ?s .
+  ?ss rdf:type species:ScientificName .
+}
+LIMIT 100
+</pre>
