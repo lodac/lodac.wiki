@@ -1,8 +1,6 @@
 == データ ==
 * [http://lod.ac LODACデータベース/LODAC Museum]
 * [http://lod.ac/sparql LODAC SPARQL Endpoint]
-* [[特別:SparqlExtension|LODAC Wiki SPARQL Endpoint]]
-* [[Form:MyLocation|LODAC Locationにデータを追加する]]
 * [[WordNet-ja]]
 * [[LODAC BDLS]]
 
@@ -28,10 +26,6 @@
 * [[生物種 NCBI Taxon ID 活用]]
 
 == Tips ==
-* [[SemanticMediaWikiについて]]
-* [[SemanticFormsについて]]
-* [[SparqlExtensionについて]]
-* [[SemanticMapsについて]]
 * [[rsparqlについて]]
 
 == 関連情報 ==
@@ -45,12 +39,19 @@
 
 == 議事録 ==
 * [http://togetter.com/li/179569 2011/08/26]
-
 * [[minutes-2012-02-23]]
-
-== リンク ==
 
 == その他 ==
 
 * [[Calil Library Data]]
 * [[福井県鯖江市のデータ]]
+
+
+== OBSOLUTE ==
+Semantic Media Wiki関係
+* [[特別:SparqlExtension|LODAC Wiki SPARQL Endpoint]]
+* [[Form:MyLocation|LODAC Locationにデータを追加する]]
+* [[SemanticMediaWikiについて]]
+* [[SemanticFormsについて]]
+* [[SparqlExtensionについて]]
+* [[SemanticMapsについて]]
