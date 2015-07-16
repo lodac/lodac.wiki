@@ -1,0 +1,16 @@
+== About ==
+
+BDLS (Buiding Dictionary for Life Science) is a dictionary about taxa and terminology in Biology in Japanese and English. It is built from various information sources such as over 100 illustrated books. The dataset is Linked Data version of BLDS.  
+
+== Access ==
+
+* [http://lod.ac/bdls/sparql SPARQL Endpoint] 
+
+== Download ==
+
+* [http://lod.ac/dumps/bdls/ Download] (License: [http://creativecommons.org/licenses/by-sa/3.0/ CC-BY-SA])
+
+== References ==
+
+* [http://datahub.io/en/dataset/lodac-bdls LODAC BDLS @ the Data Hub]
+* [http://lifesciencedb.jp/bdls/ Building Dictionary for Life Science] by DBCLS (in Japanese)
