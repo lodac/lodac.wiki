@@ -20,7 +20,7 @@
 * [[生物種SPARQLスニペット]]
 * [[スクレイピングデータHackathon]]
 * [[サーバソフトウェア構成概要]]
-* [[OWLIM-SE インストール]]
+* [[Scientific Linux6.1でのOWLIM-SE インストール]]
 * [[lodacデータを眺めてみた]]
 * [[DBpedia Mappings]]
 * [[生物種 NCBI Taxon ID 活用]]
