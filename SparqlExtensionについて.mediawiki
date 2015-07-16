@@ -1,0 +1,45 @@
+== 概要 ==
+SparqlExtensionは、SemanticMediaWikiで記載されたデータをsparqlで検索できるようにするためのMediaWikiの拡張です。<br>
+インストールすると、sparqlのクエリを指定することで柔軟な検索ができるようになります。<br>
+また、sparqlを介して、他のサイトからデータを利用することができるようになります。
+
+== インストール前の準備 ==
+下記のインストール状況を確認し、必要に応じてインストールします。
+*SemanticMediaWiki
+*[http://www.joseki.org/ Joseki]
+*php5-xsl
+
+== インストール方法 ==
+SparqlExtensionのインストールは、次の順序で行います。
+<ol>
+<li>Josekiの設定</li>
+名前付きグラフと「SELECT FROM」文を許可するように、"joseki-config.ttl"を変更します。
+変更は、元のファイルをバックアップし、[http://test.eeni.tbm.tudelft.nl/extensions/joseki-config.ttl このファイル]に置き換えると良いでしょう。
+<li>SparqlExtensionのダウンロード</li>
+MediaWikiのExtensionであるSparqlExtensionを「[http://www.mediawiki.org/wiki/Extension:SparqlExtension ここ]」からダウンロードします。
+<li>解凍とコピー</li>
+ダウンロードしたファイルを "[wikipath]/extensions/" に解凍します。
+<li>SparqlExtensionの有効化</li>
+SparqlExtensionを有効化するため、"[wikipath]/LocalSettings.php"を開いて、次の内容を追記します。MYHOSTは、実際に使用されるホスト名に置き換えてください。 
+<pre>
+$smwgNamespace = 'http://MYHOST/wiki/';
+require_once("$IP/extensions/SparqlExtension/SparqlExtension.php");
+$smwgDefaultStore = "JosekiStore";
+$sparqlEndpointConfiguration = array(
+        "service_url" => "http://MYHOST/joseki/sparql", // wherever the endpoint is -- could be http://dbpedia.org/sparql
+        "update_url" => "http://MYHOST/joseki/update/service", // wherever the endpoint is
+         // change these parameters only if you are going to use the extension with a non-standard endpoint 
+        "query_parameter" => "query", // the query parameter used by the endpoint - usually "query"
+        "output_type_parameter" => "output", // the output type parameter used by the endpoint - usually "output"
+        "default_type" => "csv" // the default type of output from an endpoint (xml, csv and json supported)
+);
+</pre>
+<li>インストール結果の確認</li>
+インストールに成功していれば、Josekiを起動させてから、http://MYHOST/hoseki/sparqlにアクセスすると、"No query string"と表示されます。
+</ol>
+
+== 使用方法 ==
+
+== 関連リンク ==
+
+*[http://www.mediawiki.org/wiki/Extension:SparqlExtension SparqlExtension本家]
