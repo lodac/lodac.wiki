@@ -1,0 +1,18 @@
+まだ試していない人のために、rsparqlのインストール方法をまとめました。
+Macで確認済みです。Linuxの場合は事前にJavaをインストールしておく必要があります。
+
+1. http://sourceforge.net/projects/jena/files/ARQ/ARQ-2.8.7/
+からARQの最新版をダウンロードし、解凍する。
+
+2. フォルダを適当な場所に配置。（Macの例： /Users/i2k/Java/ARQ-2.8.7 ）（Linuxの例：/home/i2k/Java/ARQ-2.8.7 ）
+
+3. bashの設定ファイルを作成し、下記の3行を記述。（Macの場合： /Users/i2k/.profile ）（Linuxの場合：/home/i2k/.bash_profile ）
+export ARQROOT="/Users/i2k/Java/ARQ-2.8.7" （Linuxの場合： /home/i2k/Java/ARQ-2.8.7 ）
+export CLASSPATH=".:$ARQROOT/lib/*.jar"
+export PATH="$PATH:$ARQROOT/bin"
+
+4. 設定ファイルを再読込
+$ source /Users/i2k/.profile （Linuxの場合： source /home/i2k/.bash_profile ）
+
+5. rsparqlを実行
+$ rsparql --service=http://location.lod.ac/sparql --query=test2.rq
