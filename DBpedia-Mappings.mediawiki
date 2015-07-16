@@ -1,0 +1,72 @@
+Wikipediaのテンプレートやテーブルを語彙(DBpedia OntologyやFOAF等)に対応付けるための仕組み．
+DBpedia Ontology自体の編集もできる．
+
+* [http://mappings.dbpedia.org/index.php/Main_Page DBpedia Mappings Wiki]
+* [http://mappings.dbpedia.org/server/statistics/ja/ 作業状況 (Mapping Statistics for ja)]
+* [http://mappings.dbpedia.org/server/ontology/classes/ クラス一覧 (Ontology Classes)]
+
+
+== マッピング作業をはじめるための事前準備 ==
+
+# [http://mappings.dbpedia.org/index.php/Main_Page Mappings Wiki] のアカウントを登録する．(ページ右上のLog in / create accountから）
+# [https://lists.sourceforge.net/lists/listinfo/dbpedia-discussion dbpedia-discussion@lists.sourceforge.net] のMLに登録する．[https://lists.sourceforge.net/lists/listinfo/dbpedia-discussion ML登録ページ]
+# Editor権限が欲しい旨をMLに流す．文面の例を以下に示す．
+本家のマニュアルにはMappings Wikiアカウント作成後数日以内に権限付与とありますが，実際にはMLにメールを出さないと登録作業をしてくれないので，必ずMLで申請してください．
+
+ Hi,
+ 
+ I'm planning to modify the mapping wiki of DBpedia Japanese.
+ I'd like to appreciate it if you could authorize my account as an "Editor".
+ My acount is "xxxxxxxx".（←Mappings Wikiのアカウント）
+ 
+ Thank you.
+ 
+ Best Regards,
+ xxxxx
+
+== DBpedia Ontology ==
+
+必要な作業: DBpedia Ontologyのクラスやプロパティに日本語ラベルを付ける．足りないものを足す．
+
+作業方法は [http://mappings.dbpedia.org/index.php/How_to_edit_the_DBpedia_Ontology How to edit the DBpedia Ontology]
+
+例: [http://mappings.dbpedia.org/index.php/OntologyClass:Company 会社]
+
+== Infobox and Table Mappings ==
+
+必要な作業: WikipediaのテンプレートとテーブルをDBpedia OntologyやFOAF等の語彙にマッピングする．
+
+マッピングの作業方法は [http://mappings.dbpedia.org/index.php/How_to_edit_DBpedia_Mappings How to edit DBpedia Mappings]．
+作業のとりかかりは[http://mappings.dbpedia.org/server/statistics/ja/ Mapping Statistics for ja]を参考にすると良い．
+
+例: [http://mappings.dbpedia.org/index.php/Mapping_ja:%E5%9F%BA%E7%A4%8E%E6%83%85%E5%A0%B1_%E4%BC%9A%E7%A4%BE 基礎情報 会社], [http://mappings.dbpedia.org/server/mappings/ja/extractionSamples/Mapping_ja:%E5%9F%BA%E7%A4%8E%E6%83%85%E5%A0%B1_%E4%BC%9A%E7%A4%BE 抽出テスト],
+[http://mappings.dbpedia.org/server/templatestatistics/ja/?template=%E5%9F%BA%E7%A4%8E%E6%83%85%E5%A0%B1_%E4%BC%9A%E7%A4%BE マッピング状況]
+
+== フローチャート ==
+
+=== テンプレートごとのマッピングを書きこむページを作る／見つける ===
+
+# [http://mappings.dbpedia.org/server/statistics/ja/ Mapping Statistics for ja] からどれか選ぶ 例：[http://mappings.dbpedia.org/server/templatestatistics/ja/?template=%E9%A7%85%E6%83%85%E5%A0%B1 駅情報]
+# ページの頭にある<blockquote>Template Statistics for [http://mappings.dbpedia.org/index.php/Mapping_ja:%E9%A7%85%E6%83%85%E5%A0%B1 駅情報]</blockquote>のようになっているところのリンクに飛ぶ
+# まだ作られていないなら create、作られていたら edit を押して、プロパティのマッピングを開始する。
+
+=== マッピングを発見して書きこむ ===
+
+# そのテンプレートを持っている日本語のWikipediaのページを発見する。例えば、プロパティの一つである「駅構造」を手掛かりに http://ja.dbpedia.org/sparql に<blockquote><pre>select distinct ?s where { ?s dbppropja:駅構造 ?o . }</pre></blockquote>とすると[http://ja.wikipedia.org/wiki/%E8%A5%BF%E8%88%B9%E6%A9%8B%E9%A7%85 西船橋]が駅情報テンプレートを持っていることが分かる。
+# そのページに対応する英語ページを見てみる、もしくは関連するテンプレートを持つ英語のWikipediaのページを発見する 例：[http://en.wikipedia.org/wiki/Nishi-Funabashi_Station Nishi-Funabashi Station]<br />そのソース（右上のEditを押して見る）を見ると<blockquote><pre>{{Infobox Japan station</pre></blockquote>という文字列が見えるので [http://mappings.dbpedia.org/index.php/Mapping_en:Infobox_japan_station http://mappings.dbpedia.org/index.php/Mapping_en:Infobox_japan_station] に飛ぶ。（<pre>http://mappings.dbpedia.org/index.php/Mapping_en:{アンダーバーで繋いだ初めだけ大文字のテンプレート名}</pre>という規則）
+#「テンプレートごとのマッピングの追加方法」で作成or編集し始めたページ[http://mappings.dbpedia.org/index.php/Mapping_ja:%E9%A7%85%E6%83%85%E5%A0%B1 駅情報] にとりあえず [http://mappings.dbpedia.org/index.php/Mapping_en:Infobox_japan_station http://mappings.dbpedia.org/index.php/Mapping_en:Infobox_japan_station] の内容をコピーする。
+# [http://ja.wikipedia.org/wiki/%E8%A5%BF%E8%88%B9%E6%A9%8B%E9%A7%85 西船橋] と [http://en.wikipedia.org/wiki/Nishi-Funabashi_Station Nishi-Funabashi Station] を見比べながら<blockquote><pre>{{PropertyMapping | templateProperty = image | ontologyProperty = picture }}</pre></blockquote>の「image」を「画像」に書き変える等対応をつけていく。
+
+=== プロパティが存在しなかった場合の追加方法 ===
+後ほど書きます♡
+
+=== 緯度経度があるもの ===
+マッピングに以下を加えること
+<pre>
+   {{ GeocoordinatesMapping | latitudeDirection = E(東経)及びW(西経)_ | latitudeDegrees = 緯度度 | latitudeMinutes = 緯度分 | latitudeSeconds = 緯度秒
+      | longitudeDirection = N(北緯)及びS(南緯)_ | longitudeDegrees = 経度度 | longitudeMinutes = 経度分 | longitudeSeconds = 経度秒 }}
+</pre>
+
+=== その他参考 ===
+
+*[http://mappings.dbpedia.org/server/ontology/classes/ クラス一覧]
