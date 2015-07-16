@@ -1,0 +1,18 @@
+ちょっと前の話ですが，[http://lod.sfc.keio.ac.jp/challenge2011 LODチャレンジ2011]で公開されている[http://lod.sfc.keio.ac.jp/challenge2011/show_status.php?id=d020 図書館の施設情報を横断的に結合するデータセット]が話題になり，公開の翌日にTwitterのノリでRDF化してSPARQL Endpointを作りました．
+情報を全然まとめていなかったのでここに書いておきます．
+
+[https://twitter.com/#!/i2k/status/164564070610112512 発端のTweet]
+
+* [http://dl.dropbox.com/u/163856/calil/library.ttl Turtleファイル]
+* [http://kasabi.com/dataset/calil-library-data Kasabiのページ]
+* [http://kasabi.com/dataset/calil-library-data/apis/sparql SPARQL Endpoint] (要Kasabiアカウント)
+
+まず最初にKasabiのアカウントを取得して，その後Kasabiのデータセット画面で"Get Access"をクリックして，api keyを取得してください．
+
+== SPARQL例 ==
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> 
+    SELECT *
+    WHERE {
+       ?s rdfs:label "千代田区立千代田図書館";
+            ?p ?o .
+    }
