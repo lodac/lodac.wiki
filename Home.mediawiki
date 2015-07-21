@@ -55,3 +55,4 @@ Semantic Media Wiki関係
 * [[SemanticFormsについて]]
 * [[SparqlExtensionについて]]
 * [[SemanticMapsについて]]
+* test
