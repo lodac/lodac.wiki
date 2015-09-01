@@ -22,7 +22,7 @@ $ cd ~/vm/lod
 仮想マシンで動作するOSを決め、設定ファイルを生成します。ここではUbuntu Server 14.04 LTSにしました。
 他のOSを選択する場合は[Vagrant Cloud](http://vagrantcloud.com/)のリストのタイトルを設定します。 
 <pre>
-$ vagrant init -—minimal ubuntu/trusty64
+$ vagrant init --minimal ubuntu/trusty64
 </pre>
 
 * 設定ファイルの編集
