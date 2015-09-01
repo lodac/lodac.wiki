@@ -24,6 +24,7 @@
 * [[lodacデータを眺めてみた]]
 * [[DBpedia Mappings]]
 * [[生物種 NCBI Taxon ID 活用]]
+* [[VagrantとVirtuosoでローカル用のSPARQLエンドポイントをつくる]]
 
 == Tips ==
 * [[rsparqlについて]]
