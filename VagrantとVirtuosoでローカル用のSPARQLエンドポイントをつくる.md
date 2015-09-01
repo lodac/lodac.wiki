@@ -66,6 +66,7 @@ $ sudo make install
 
 ## Virtuosoの起動・設定
 * Virtuosoの起動
+
 <pre>
 $ sudo virtuoso-t -fd -c /usr/local/var/lib/virtuoso-opensource-7/db/virtuoso.ini
 </pre>
