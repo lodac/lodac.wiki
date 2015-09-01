@@ -57,7 +57,7 @@ $ sudo aptitude install aclocal autoconf autoheader automake bison build-essenti
 
 * Virtuosoのダウンロード・インストール
 
-GitHubのリポジトリからVirtuosoの最新版をダウンロードし、インストールします。インストール先は/usr/localに設定しました。makeには時間がかかります。
+GitHubのリポジトリからVirtuosoの最新版をダウンロードし、インストールします。インストール先は/usr/localに設定しました。ダウンロードとmakeには時間がかかります。
 <pre>
 $ git clone git://github.com/openlink/virtuoso-opensource.git
 $ cd virtuoso-opensource
