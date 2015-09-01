@@ -9,7 +9,7 @@
 
 [VirtualBox](https://www.virtualbox.org/wiki/Downloads)と[Vagrant](https://www.vagrantup.com/downloads.html)をダウンロードし、インストールします。順番はどちらからでも構いません。
 
-【2015.9.1追記】MacBook（Retina, Early 2015）ではVirtualBox 5.0.2が起動しない問題があるため、[VirtualBox test builds](https://www.virtualbox.org/wiki/Testbuilds)からテスト版をダウンロードする必要があります。
+【2015.9.1追記】MacBook（Retina, Early 2015）ではVirtualBox 5.0.2が起動しない問題があるため、[VirtualBox test builds](https://www.virtualbox.org/wiki/Testbuilds)からテスト版（5.0.3）をダウンロードする必要があります。
 
 * 仮想マシンが動作するディレクトリを決める
 
