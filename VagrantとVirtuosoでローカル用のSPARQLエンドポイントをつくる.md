@@ -1,11 +1,11 @@
-##はじめに##
+## はじめに
 デモ等で使えるようにローカル環境で動くSPARQLエンドポイントを立ててみたので作業メモを公開します。
 筆者はMac Pro（Late 2013）、OS X Yosemite（10.10.5）で作業しましたが、仮想マシンを利用しているのでWindows・Linuxでも動作するはずです。
 
-# VirtualBoxとVagrantのインストール
+## VirtualBoxとVagrantのインストール
 [VirtualBox https://www.virtualbox.org/wiki/Downloads]と[Vagrant https://www.vagrantup.com/downloads.html]をダウンロードし、インストールする。
 
-# 仮想マシンの設定と起動
+## 仮想マシンの設定と起動
 これより以下はターミナルでの作業。
 1. 仮想マシンが動作するディレクトリを決める
 とりあえずホームディレクトリ直下にvm/lodとしました。
@@ -16,7 +16,8 @@ $ cd ~/vm/lod
 2. 設定ファイルの生成
 仮想マシンで動作するOSを決めます。ここではUbuntu Server 14.04 LTSにしました。
 他のOSを選択する場合は[http://vagrantcloud.com/]のリストのタイトルを設定します。 
-``$ vagrant init —minimal ubuntu/trusty64
+
+`` $ vagrant init —minimal ubuntu/trusty64
 Vagrantfileに追記
 + config.vm.network "forwarded_port", guest: 8890, host: 8890
 
