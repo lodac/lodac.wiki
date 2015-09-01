@@ -73,18 +73,21 @@ $ sudo virtuoso-t -fd -c /usr/local/var/lib/virtuoso-opensource-7/db/virtuoso.in
 </pre>
 
 * Virtuoso Conductorへのアクセス
-ローカル環境のブラウザから[http://localhost:8890/conductor/](http://localhost:8890/conductor/)にアクセスします。
 
+ローカル環境のブラウザから[http://localhost:8890/conductor/](http://localhost:8890/conductor/)にアクセスします。
 画面左のログインフォームに下記の情報を入力し、ログインします。
+
 <pre>
 Account: dba
 Password: dba
 </pre>
 
 * RDFの登録
+
 RDFの登録は「Linked Data」タブをクリックし、その中の「Quad Store Upload」からファイルのアップロードが可能です。
 
 * SPARQLの実行
+
 SPARQLの実行は「Linked Data」タブの「SPARQL」で行うことができます。SPARQLエンドポイントのURIは[http://localhost:8890/sparql](http://localhost:8890/sparql)です。
 
 ## 参考
