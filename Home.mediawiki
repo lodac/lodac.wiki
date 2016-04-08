@@ -15,7 +15,6 @@
 * [http://weekly.ascii.jp/elem/000/000/038/38734/ASCII_0405_098_117.pdf ふぉとぶらり週刊アスキーの記事]
 
 == 開発 ==
-* [http://redmine.lod.ac/projects Redmine]
 * [[SPARQLスニペット]]
 * [[生物種SPARQLスニペット]]
 * [[スクレイピングデータHackathon]]
@@ -56,4 +55,4 @@ Semantic Media Wiki関係
 * [[SemanticFormsについて]]
 * [[SparqlExtensionについて]]
 * [[SemanticMapsについて]]
-* test
+* [http://redmine.lod.ac/projects Redmine]
