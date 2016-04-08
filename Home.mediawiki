@@ -21,6 +21,7 @@
 * [[サーバソフトウェア構成概要]]
 * [[Scientific Linux6.1でのOWLIM-SE インストール]]
 * [[lodacデータを眺めてみた]]
+* [[DBpedia Information Extraction Framework|https://github.com/dbpedia/extraction-framework/wiki]]
 * [[DBpedia Mappings]]
 * [[生物種 NCBI Taxon ID 活用]]
 * [[VagrantとVirtuosoでローカル用のSPARQLエンドポイントをつくる]]
