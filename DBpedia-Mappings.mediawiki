@@ -52,8 +52,10 @@ DBpedia Ontology自体の編集もできる．
 
 === マッピングを発見して書きこむ ===
 
-# そのテンプレートを持っている日本語のWikipediaのページを発見する。例えば、プロパティの一つである「駅構造」を手掛かりに http://ja.dbpedia.org/sparql に<blockquote><pre>prefix dbppropja:	<http://ja.dbpedia.org/property/>
-select distinct ?s where { ?s dbppropja:駅構造 ?o . }</pre></blockquote>とすると[http://ja.wikipedia.org/wiki/%E8%A5%BF%E8%88%B9%E6%A9%8B%E9%A7%85 西船橋]が駅情報テンプレートを持っていることが分かる。
+# そのテンプレートを持っている日本語のWikipediaのページを発見する。例えば、プロパティの一つである「駅構造」を手掛かりに http://ja.dbpedia.org/sparql に<blockquote>
+<pre>prefix dbppropja:	<http://ja.dbpedia.org/property/>
+select distinct ?s where { ?s dbppropja:駅構造 ?o . }</pre>
+</blockquote>とすると[http://ja.wikipedia.org/wiki/%E8%A5%BF%E8%88%B9%E6%A9%8B%E9%A7%85 西船橋]が駅情報テンプレートを持っていることが分かる。
 # そのページに対応する英語ページを見てみる、もしくは関連するテンプレートを持つ英語のWikipediaのページを発見する 例：[http://en.wikipedia.org/wiki/Nishi-Funabashi_Station Nishi-Funabashi Station]<br />そのソース（右上のEditを押して見る）を見ると<blockquote><pre>{{Infobox Japan station</pre></blockquote>という文字列が見えるので [http://mappings.dbpedia.org/index.php/Mapping_en:Infobox_japan_station http://mappings.dbpedia.org/index.php/Mapping_en:Infobox_japan_station] に飛ぶ。（<pre>http://mappings.dbpedia.org/index.php/Mapping_en:{アンダーバーで繋いだ初めだけ大文字のテンプレート名}</pre>という規則）
 #「テンプレートごとのマッピングの追加方法」で作成or編集し始めたページ[http://mappings.dbpedia.org/index.php/Mapping_ja:%E9%A7%85%E6%83%85%E5%A0%B1 駅情報] にとりあえず [http://mappings.dbpedia.org/index.php/Mapping_en:Infobox_japan_station http://mappings.dbpedia.org/index.php/Mapping_en:Infobox_japan_station] の内容をコピーする。
 # [http://ja.wikipedia.org/wiki/%E8%A5%BF%E8%88%B9%E6%A9%8B%E9%A7%85 西船橋] と [http://en.wikipedia.org/wiki/Nishi-Funabashi_Station Nishi-Funabashi Station] を見比べながら<blockquote><pre>{{PropertyMapping | templateProperty = image | ontologyProperty = picture }}</pre></blockquote>の「image」を「画像」に書き変える等対応をつけていく。
